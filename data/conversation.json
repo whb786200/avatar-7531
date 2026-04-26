@@ -1,0 +1,98 @@
+[
+  {
+    "role": "system",
+    "content": "[用户信息] platform=lark, user_id=ou_7e258306939a10441068d7ae1f2eff7d",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "你好易大师",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "我想问健康的问题谁来解答",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "@_user_1 回答一下",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "你们之间能互相聊天吗？",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "@_user_1 你为啥不回答",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "@_user_1 ，你说的没错和如何实现",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "大家好",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "能运行",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "在",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "可以回答了没",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  },
+  {
+    "role": "user",
+    "content": "是不是还是错误",
+    "_meta": {
+      "platform": "lark",
+      "user_id": "ou_7e258306939a10441068d7ae1f2eff7d"
+    }
+  }
+]

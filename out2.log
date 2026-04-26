@@ -1,0 +1,37 @@
+警告：模型管理器未找到，将使用简化模式
+[Lark] 机器人已启动 (AppID: cli_a950...)
+[Lark] 机器人已停止
+[Lark] [2026-04-11 18:19:20,441] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7627444246140587208&access_key=5389f85baf303db808162f1a3e11ea23&service_id=33554678&ticket=ac8efee6-ea03-4199-925b-687d15f43bb7 [conn_id=7627444246140587208]
+[Lark] 创建流式消息, receive_id=oc_ee7c8b68ba6886ffcb60229c1b099199, type=chat_id
+[Lark] 流式消息创建结果: om_x100b529652f91ca8c371360e016f348
+[Lark] 流式处理异常: 'State' object has no attribute 'skill_manager'
+[Lark] 保存对话: sender=ou_7e258306939a10441068d7ae1f2eff7d, messages数量=3
+[Lark] 验证保存: 加载到 3 条消息
+[Lark] 创建流式消息, receive_id=oc_ee7c8b68ba6886ffcb60229c1b099199, type=chat_id
+[Lark] 流式消息创建结果: om_x100b52967c4118a4c4fccdbdb86b6b9
+[Lark] 流式处理异常: 'State' object has no attribute 'skill_manager'
+[Lark] 保存对话: sender=ou_7e258306939a10441068d7ae1f2eff7d, messages数量=6
+[Lark] 验证保存: 加载到 6 条消息
+[Lark] 创建流式消息, receive_id=ou_7e258306939a10441068d7ae1f2eff7d, type=open_id
+[Lark] 流式消息创建结果: om_x100b5291d273f0acc3225b7a572f120
+[Lark] 流式处理异常: 'State' object has no attribute 'skill_manager'
+[Lark] 保存对话: sender=ou_7e258306939a10441068d7ae1f2eff7d, messages数量=9
+[Lark] 验证保存: 加载到 9 条消息
+[Lark] 创建流式消息, receive_id=ou_7e258306939a10441068d7ae1f2eff7d, type=open_id
+[Lark] 流式消息创建结果: om_x100b5298d90178a0c149166554900ca
+[Lark] 流式处理异常: 'State' object has no attribute 'skill_manager'
+[Lark] 保存对话: sender=ou_7e258306939a10441068d7ae1f2eff7d, messages数量=10
+[Lark] 验证保存: 加载到 10 条消息
+[Lark] [2026-04-13 12:39:00,576] [ERROR] receive message loop exit, err: no close frame received or sent [conn_id=7627444246140587208]
+[Lark] [2026-04-13 12:39:00,628] [INFO] disconnected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7627444246140587208&access_key=5389f85baf303db808162f1a3e11ea23&service_id=33554678&ticket=ac8efee6-ea03-4199-925b-687d15f43bb7 [conn_id=7627444246140587208]
+[Lark] [2026-04-13 12:39:02,531] [INFO] trying to reconnect for the 1st time
+[Lark] [2026-04-13 12:39:03,272] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628098736476933332&access_key=e86ce0833d26efbfea4b05d9c8dd765b&service_id=33554678&ticket=47d8a0c8-863d-4297-adfc-988d96656efa [conn_id=7628098736476933332]
+[Lark] 创建流式消息, receive_id=ou_7e258306939a10441068d7ae1f2eff7d, type=open_id
+[Lark] 流式消息创建结果: om_x100b52fd0740f85cc3f1f692341925d
+[Lark] 流式处理异常: 'State' object has no attribute 'skill_manager'
+[Lark] 保存对话: sender=ou_7e258306939a10441068d7ae1f2eff7d, messages数量=12
+[Lark] 验证保存: 加载到 12 条消息
+[Lark] [2026-04-13 16:23:46,700] [ERROR] receive message loop exit, err: no close frame received or sent [conn_id=7628098736476933332]
+[Lark] [2026-04-13 16:23:46,702] [INFO] disconnected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628098736476933332&access_key=e86ce0833d26efbfea4b05d9c8dd765b&service_id=33554678&ticket=47d8a0c8-863d-4297-adfc-988d96656efa [conn_id=7628098736476933332]
+[Lark] [2026-04-13 16:24:06,820] [INFO] trying to reconnect for the 1st time
+[Lark] [2026-04-13 16:24:07,152] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628156741738155195&access_key=d6209cecc1516958008fa424f97acf48&service_id=33554678&ticket=dd2bfe70-6244-4a14-8f7b-765fd738b5fa [conn_id=7628156741738155195]

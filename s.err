@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "C:\Robots\7531\server_enhanced.py", line 25, in <module>
+    from im_integration.manager import IMManager
+  File "C:\Robots\7531\im_integration\__init__.py", line 6, in <module>
+    from .lark_bot import LarkBot
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 13, in <module>
+    import lark_oapi as lark
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\__init__.py", line 1, in <module>
+    from . import ws
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\ws\__init__.py", line 1, in <module>
+    from .client import Client
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\ws\client.py", line 17, in <module>
+    from lark_oapi.event.dispatcher_handler import EventDispatcherHandler
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\event\dispatcher_handler.py", line 6, in <module>
+    from lark_oapi.api.acs.v1.processor import *
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\api\__init__.py", line 42, in <module>
+    from . import passport
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\api\passport\__init__.py", line 1, in <module>
+    from . import v1
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\api\passport\v1\__init__.py", line 1, in <module>
+    from .model import *
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\api\passport\v1\model\__init__.py", line 5, in <module>
+    from .idp_credential_id import *
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\lark_oapi\api\passport\v1\model\idp_credential_id.py", line 21, in <module>
+    class IdpCredentialIdBuilder(object):
+MemoryError

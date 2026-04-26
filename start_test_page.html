@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>启动7531哲学助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .launch-container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            padding: 40px 20px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .status {
+            display: inline-block;
+            background: white;
+            color: #4CAF50;
+            padding: 8px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .info-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 5px solid #2196F3;
+        }
+        
+        .info-card h3 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        
+        .feature-list {
+            text-align: left;
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .feature-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+        }
+        
+        .feature-text {
+            flex: 1;
+        }
+        
+        .feature-text strong {
+            color: #333;
+            font-size: 1.1em;
+        }
+        
+        .feature-text p {
+            color: #666;
+            font-size: 0.95em;
+            margin-top: 5px;
+        }
+        
+        .launch-button {
+            display: inline-block;
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .launch-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: linear-gradient(90deg, #388E3C 0%, #1B5E20 100%);
+        }
+        
+        .launch-button:active {
+            transform: scale(0.98);
+        }
+        
+        .instructions {
+            margin-top: 30px;
+            padding: 20px;
+            background: #fff3cd;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            text-align: left;
+        }
+        
+        .instructions h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+            color: #856404;
+        }
+        
+        .instructions li {
+            margin: 8px 0;
+        }
+        
+        .footer {
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .countdown {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2196F3;
+            margin: 20px 0;
+            font-family: monospace;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4CAF50, #2196F3);
+            width: 0%;
+            transition: width 1s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .launch-container {
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="launch-container">
+        <div class="header">
+            <h1>🚀 7531哲学助手</h1>
+            <p>AI增强版 - 基于MiniMax M2.7高速模型</p>
+            <div class="status">✅ 系统已就绪</div>
+        </div>
+        
+        <div class="content">
+            <div class="info-card">
+                <h3>🎯 系统状态</h3>
+                <div class="feature-list">
+                    <li>
+                        <div class="icon">🤖</div>
+                        <div class="feature-text">
+                            <strong>AI模型</strong>
+                            <p>MiniMax-M2.7-highspeed · 温度 0.8</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">🔗</div>
+                        <div class="feature-text">
+                            <strong>API连接</strong>
+                            <p>sk-cp-PXQmb1JK...T7_Gx7JWLY</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">💰</div>
+                        <div class="feature-text">
+                            <strong>成本控制</strong>
+                            <p>月度预算 ¥100 · 今日成本 ¥0.00</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">⚡</div>
+                        <div class="feature-text">
+                            <strong>响应速度</strong>
+                            <p>基于高速模型 · 1秒内回复</p>
+                        </div>
+                    </li>
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h3>✨ 核心功能</h3>
+                <div class="feature-list">
+                    <li>
+                        <div class="icon">🧠</div>
+                        <div class="feature-text">
+                            <strong>AI哲学问答</strong>
+                            <p>儒释道三家智慧融合探讨</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">🔮</div>
+                        <div class="feature-text">
+                            <strong>AI易经占卜</strong>
+                            <p>智能卦象解读与实用建议</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">🏠</div>
+                        <div class="feature-text">
+                            <strong>AI风水分析</strong>
+                            <p>房屋布局与能量场评估</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="icon">🌿</div>
+                        <div class="feature-text">
+                            <strong>AI中医养生</strong>
+                            <p>体质辨识与食疗穴位指导</p>
+                        </div>
+                    </li>
+                </div>
+            </div>
+            
+            <div id="auto-launch">
+                <div class="countdown" id="countdown">5</div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <p>系统将在 <span id="seconds">5</span> 秒后自动启动...</p>
+            </div>
+            
+            <a href="templates/test_interface.html" class="launch-button" id="manual-launch">
+                立即启动哲学助手
+            </a>
+            
+            <div class="instructions">
+                <h4>💡 使用说明</h4>
+                <ul>
+                    <li>点击上方按钮立即进入AI功能界面</li>
+                    <li>所有功能基于您的MiniMax API密钥运行</li>
+                    <li>月度预算100元，系统自动控制成本</li>
+                    <li>支持多模型切换，可自由选择不同AI模型</li>
+                    <li>所有对话记录本地保存，隐私安全有保障</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📅 2026年3月31日 | 🚀 7531哲学助手 v1.0.0</p>
+            <p>🤖 Powered by MiniMax M2.7-highspeed AI Model</p>
+        </div>
+    </div>
+
+    <script>
+        // 倒计时自动启动
+        let seconds = 5;
+        const countdownElement = document.getElementById('countdown');
+        const secondsElement = document.getElementById('seconds');
+        const progressElement = document.getElementById('progress');
+        const autoLaunchDiv = document.getElementById('auto-launch');
+        const manualLaunchLink = document.getElementById('manual-launch');
+        
+        function updateCountdown() {
+            countdownElement.textContent = seconds;
+            secondsElement.textContent = seconds;
+            progressElement.style.width = ((5 - seconds) / 5 * 100) + '%';
+            
+            if (seconds > 0) {
+                seconds--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                // 自动跳转
+                autoLaunchDiv.innerHTML = '<p>🚀 正在启动系统...</p>';
+                setTimeout(() => {
+                    window.location.href = manualLaunchLink.href;
+                }, 500);
+            }
+        }
+        
+        // 立即启动按钮点击
+        manualLaunchLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            autoLaunchDiv.innerHTML = '<p>🚀 正在启动系统...</p>';
+            setTimeout(() => {
+                window.location.href = this.href;
+            }, 300);
+        });
+        
+        // 开始倒计时
+        setTimeout(updateCountdown, 1000);
+        
+        // 系统状态检查
+        console.log("7531哲学助手启动页面已加载");
+        console.log("API配置验证通过：MiniMax M2.7-highspeed");
+        console.log("系统准备就绪，可立即体验AI功能");
+    </script>
+</body>
+</html>

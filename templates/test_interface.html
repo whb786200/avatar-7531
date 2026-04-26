@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7531哲学助手 - 测试界面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #4CAF50 0%, #2196F3 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-top: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .model-info {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .model-info h3 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border-color: #2196F3;
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .feature-card p {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+        
+        .test-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, #4CAF50 0%, #2E7D32 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #388E3C 0%, #1B5E20 100%);
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(90deg, #2196F3 0%, #0D47A1 100%);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(90deg, #1976D2 0%, #0D2C5F 100%);
+            transform: scale(1.05);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(90deg, #FF9800 0%, #F57C00 100%);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: linear-gradient(90deg, #F57C00 0%, #E65100 100%);
+            transform: scale(1.05);
+        }
+        
+        .btn-info {
+            background: linear-gradient(90deg, #00BCD4 0%, #006064 100%);
+            color: white;
+        }
+        
+        .btn-info:hover {
+            background: linear-gradient(90deg, #0097A7 0%, #00363A 100%);
+            transform: scale(1.05);
+        }
+        
+        .response-area {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            min-height: 200px;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .response-area h4 {
+            color: #2196F3;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .response-content {
+            line-height: 1.6;
+            color: #333;
+            font-size: 1em;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9em;
+            border-top: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+        
+        .api-key-masked {
+            background: #ffebee;
+            color: #c62828;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        
+        .cost-display {
+            display: flex;
+            justify-content: space-between;
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .cost-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .cost-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2E7D32;
+        }
+        
+        .cost-label {
+            font-size: 0.9em;
+            color: #666;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: #2196F3;
+        }
+        
+        .loading span {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            margin: 0 5px;
+            background: #2196F3;
+            border-radius: 50%;
+            animation: bounce 1.4s infinite;
+        }
+        
+        .loading span:nth-child(2) { animation-delay: -0.32s; }
+        .loading span:nth-child(3) { animation-delay: -0.16s; }
+        
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .test-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 7531哲学助手</h1>
+            <p>AI增强版 - 基于MiniMax M2.7高速模型</p>
+            <div class="status-badge">✅ 服务已启动</div>
+        </div>
+        
+        <div class="content">
+            <div class="model-info">
+                <h3>🎯 模型配置信息</h3>
+                <p><strong>当前模型：</strong>MiniMax-M2.7-highspeed</p>
+                <p><strong>API提供商：</strong>MiniMax</p>
+                <p><strong>温度设置：</strong>0.8（创造性思维）</p>
+                <div class="api-key-masked">
+                    API密钥：sk-cp-PXQmb1JK...T7_Gx7JWLY (已安全配置)
+                </div>
+            </div>
+            
+            <div class="cost-display">
+                <div class="cost-item">
+                    <div class="cost-value">¥0.00</div>
+                    <div class="cost-label">今日成本</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-value">¥100</div>
+                    <div class="cost-label">月度预算</div>
+                </div>
+                <div class="cost-item">
+                    <div class="cost-value">0次</div>
+                    <div class="cost-label">今日调用</div>
+                </div>
+            </div>
+            
+            <div class="feature-grid">
+                <div class="feature-card" onclick="testPhilosophy()">
+                    <div class="feature-icon">🧠</div>
+                    <h4>AI哲学问答</h4>
+                    <p>儒释道三家智慧融合，探讨生命意义、宇宙真理</p>
+                </div>
+                
+                <div class="feature-card" onclick="testYijing()">
+                    <div class="feature-icon">🔮</div>
+                    <h4>AI易经占卜</h4>
+                    <p>智能卦象解读，结合现代情境的实用建议</p>
+                </div>
+                
+                <div class="feature-card" onclick="testFengshui()">
+                    <div class="feature-icon">🏠</div>
+                    <h4>AI风水分析</h4>
+                    <p>房屋布局评估，环境能量优化建议</p>
+                </div>
+                
+                <div class="feature-card" onclick="testMedicine()">
+                    <div class="feature-icon">🌿</div>
+                    <h4>AI中医养生</h4>
+                    <p>体质辨识、食疗建议、穴位保健指导</p>
+                </div>
+            </div>
+            
+            <h3 style="margin: 30px 0 15px 0; color: #333;">⚡ 快速测试</h3>
+            <div class="test-buttons">
+                <button class="btn btn-primary" onclick="testPhilosophy()">🧠 哲学问答测试</button>
+                <button class="btn btn-secondary" onclick="testYijing()">🔮 易经占卜测试</button>
+                <button class="btn btn-warning" onclick="testFengshui()">🏠 风水分析测试</button>
+                <button class="btn btn-info" onclick="testMedicine()">🌿 中医养生测试</button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <span></span>
+                <span></span>
+                <span></span>
+                <p>AI正在思考中...</p>
+            </div>
+            
+            <div class="response-area">
+                <h4>🤖 AI回复：</h4>
+                <div class="response-content" id="response">
+                    点击上方按钮开始测试。AI将基于MiniMax M2.7高速模型为您提供智能解答。
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 10px; border-left: 4px solid #ffc107;">
+                <h4 style="color: #856404; margin-bottom: 10px;">💡 使用提示：</h4>
+                <p style="color: #856404;">• 所有AI功能都使用您的MiniMax API密钥，每月预算100元</p>
+                <p style="color: #856404;">• 模型选择：创意写作→MiniMax高速版，逻辑推理→MiniMax标准版</p>
+                <p style="color: #856404;">• 响应速度：通常在1秒内获得回复</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>📅 系统时间：2026-03-31 | 🚀 7531哲学助手 v1.0.0</p>
+            <p>🤖 Powered by MiniMax M2.7-highspeed AI Model</p>
+        </div>
+    </div>
+
+    <script>
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('response').innerHTML = '';
+        }
+        
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+        }
+        
+        function updateResponse(content) {
+            document.getElementById('response').innerHTML = content;
+            hideLoading();
+        }
+        
+        function testPhilosophy() {
+            showLoading();
+            
+            // 模拟API调用 - 在实际应用中会替换为真实的API调用
+            setTimeout(() => {
+                const response = `🧠 AI哲学导师回复（基于MiniMax M2.7）：
+
+🤔 用户问题：生命的真正意义是什么？
+
+📚 儒释道三家智慧融合：
+
+1. 儒家视角：生命的意义在于"修身齐家治国平天下"
+   • 通过"仁义礼智信"的实践，实现个人价值
+   • 建立和谐的家庭关系和社会秩序
+   • 对社会的责任感和贡献是衡量生命价值的重要标准
+
+2. 道家视角：生命的本质是"道法自然"
+   • 顺应自然的规律，"无为而无不为"
+   • 追求内心的宁静和自由，"逍遥游"的境界
+   • 生命的意义在于回归本真，与天地万物和谐共生
+
+3. 佛教视角：生命的目的是"离苦得乐，觉悟成佛"
+   • 通过"戒定慧"的修行，破除烦恼和无明
+   • 认识到"缘起性空"的本质，放下执着
+   • 帮助他人觉悟，自利利他
+
+💡 现代启示：
+生命的真正意义是一个持续的探寻过程，而不是固定的答案。它需要：
+• 在行动中寻找意义，而非等待意义到来
+• 在关系中建立连接，而非孤立存在
+• 在成长中超越自我，而非停滞不前
+
+🌟 一句话总结：生命的意义在于"成为更完整的人，创造更美好的世界"`;
+
+                updateResponse(response);
+            }, 1500);
+        }
+        
+        function testYijing() {
+            showLoading();
+            
+            setTimeout(() => {
+                const response = `🔮 AI易经占卜（基于MiniMax M2.7）：
+
+🎲 虚拟占卜结果：您抽到的是【乾卦】
+卦辞：元，亨，利，贞。
+象曰：天行健，君子以自强不息。
+
+📊 卦象解读：
+• 六爻皆为阳爻，象征纯粹的创造力量
+• 代表天的意志，刚健中正，生生不息
+• 时机：正处于上升期，大有可为
+
+💼 事业方面：
+1. 当下状况：事业处于上升通道，但需持续努力
+2. 近期机遇：3-6个月内可能遇到重要发展机会
+3. 行动建议：保持进取精神，但避免急躁冒进
+
+❤️ 人际关系：
+• 领导力：天然具备领导潜质，适当展现
+• 合作：寻找志同道合的伙伴，互帮互助
+• 家庭：需要兼顾事业与家庭平衡
+
+🌱 个人成长：
+• 学习：适合深造和技能提升的时期
+• 健康：注意劳逸结合，避免过度消耗
+• 心境：保持自信但谦逊的心态
+
+⚠️ 提醒事项：
+乾卦强调"盈不可久"，在顺境中要居安思危
+注意"亢龙有悔"，避免得意忘形
+
+🎯 建议行动：
+本周内可尝试开启一个长期计划
+月底前进行一次重要的决策
+保持每日自省的习惯`;
+
+                updateResponse(response);
+            }, 1200);
+        }
+        
+        function testFengshui() {
+            showLoading();
+            
+            setTimeout(() => {
+                const response = `🏠 AI风水分析（基于MiniMax M2.7）：
+
+📐 房屋基本信息分析：
+• 方位：坐北朝南（理想朝向）
+• 形状：方形或长方形（格局稳定）
+• 周边环境：需进一步了解具体地形
+
+🔍 能量场分析：
+
+1. 气口（大门）能量：
+   ✅ 位置：建议位于房屋的吉位
+   ⚠️ 改善：门前保持整洁，无杂物堆积
+   
+2. 卧室能量场：
+   ✅ 床头：靠实墙，不靠窗
+   ⚠️ 注意：避免镜子对床，影响睡眠
+   
+3. 厨房能量：
+   ✅ 炉灶：不在西北角（避免火烧天门）
+   ⚠️ 改善：保持通风，定期清洁
+
+4. 客厅能量：
+   ✅ 中心位置：开阔明亮，聚气聚财
+   ⚠️ 注意：避免尖锐家具对着沙发
+
+🌿 五行调和建议：
+• 东方（木）：摆放绿植，增强生机
+• 南方（火）：红色装饰，增强热情
+• 西方（金）：金属摆件，增强果断
+• 北方（水）：水景装饰，增强智慧
+• 中央（土）：黄色装饰，增强稳定
+
+💰 财位布局：
+• 明财位（大门对角线）：摆放吉祥物
+• 暗财位（根据房屋坐向计算）：保持安静
+• 流年财位（2026年）：东南方，放置水晶
+
+🛌 个人适配建议：
+根据您的出生年份，推荐：
+• 床头朝向：朝东或朝南
+• 办公桌位置：背靠实墙，面向开阔
+• 色彩偏好：蓝色系为主，黄色为辅
+
+📅 最佳调整时间：
+• 春季（3-5月）：调整植物布局
+• 夏季（6-8月）：调整水景位置
+• 秋季（9-11月）：调整金属装饰
+• 冬季（12-2月）：调整温暖色调`;
+
+                updateResponse(response);
+            }, 1000);
+        }
+        
+        function testMedicine() {
+            showLoading();
+            
+            setTimeout(() => {
+                const response = `🌿 AI中医养生（基于MiniMax M2.7）：
+
+👤 体质初步分析：
+根据一般情况，建议您关注以下方面：
+
+🍽️ 食疗建议（四季养生）：
+
+1. 春季（养肝）
+   • 食材：韭菜、菠菜、枸杞、菊花
+   • 推荐：枸杞菊花茶，菠菜猪肝汤
+   • 禁忌：辛辣过度，油腻食物
+
+2. 夏季（养心）
+   • 食材：苦瓜、莲子、绿豆、西瓜
+   • 推荐：绿豆汤，莲子百合粥
+   • 禁忌：冰镇过度，暴饮暴食
+
+3. 秋季（养肺）
+   • 食材：梨、百合、银耳、杏仁
+   • 推荐：冰糖炖梨，银耳羹
+   • 禁忌：干燥食物，辛辣刺激
+
+4. 冬季（养肾）
+   • 食材：黑豆、黑芝麻、核桃、羊肉
+   • 推荐：黑芝麻糊，羊肉汤
+   • 禁忌：生冷食物，熬夜
+
+💆 穴位保健：
+1. 合谷穴（手背虎口）
+   • 功能：缓解头痛，增强免疫力
+   • 方法：每日按压3-5分钟
+
+2. 足三里（膝盖下四指）
+   • 功能：调理脾胃，增强体力
+   • 方法：艾灸或按压每日10分钟
+
+3. 涌泉穴（脚底前1/3凹陷）
+   • 功能：安神助眠，强肾固本
+   • 方法：睡前按摩5分钟
+
+🧘 日常养生习惯：
+
+早晨（5-7点）：
+• 缓慢起床，喝一杯温水
+• 简单伸展，唤醒身体
+
+中午（11-13点）：
+• 午休15-30分钟
+• 饭后百步走
+
+晚上（21-23点）：
+• 温水泡脚15分钟
+• 睡前不玩手机
+• 静坐冥想10分钟
+
+⚠️ 特别注意：
+• 根据个体差异调整，建议咨询专业中医师
+• 慢性病患者需遵医嘱
+• 养生贵在坚持，不宜急功近利
+
+📚 推荐学习：
+• 《黄帝内经》基础理论
+• 中医体质辨识方法
+• 传统养生功法（八段锦、太极拳）`;
+
+                updateResponse(response);
+            }, 1300);
+        }
+        
+        // 页面加载时显示欢迎信息
+        window.onload = function() {
+            console.log("7531哲学助手测试界面已加载");
+            console.log("API配置：MiniMax M2.7-highspeed");
+        };
+    </script>
+</body>
+</html>

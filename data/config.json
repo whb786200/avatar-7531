@@ -1,0 +1,61 @@
+{
+  "project": {
+    "name": "7531哲学融合助手",
+    "version": "1.0.0",
+    "port": 8003,
+    "description": "道家佛家儒家融合哲学研究助手"
+  },
+  "api": {
+    "provider": "deepseek",
+    "api_key": "sk-f8efbd34a1b64ca0a0443125488e454f",
+    "model": "deepseek-chat",
+    "base_url": "https://api.deepseek.com",
+    "temperature": 0.8,
+    "max_tokens": 4096,
+    "model_manager_enabled": true,
+    "model_config_path": "../../model_manager/models_config.json",
+    "deepseek_api_key": "sk-f8efbd34a1b64ca0a0443125488e454f"
+  },
+  "knowledge_base": {
+    "yijing_path": "data/knowledge_base/yijing",
+    "daoism_path": "data/knowledge_base/daoism",
+    "buddhism_path": "data/knowledge_base/buddhism",
+    "confucianism_path": "data/knowledge_base/confucianism"
+  },
+  "features": {
+    "enable_yijing": true,
+    "enable_fengshui": true,
+    "enable_medicine": true,
+    "enable_astrology": true,
+    "enable_philosophy_discussion": true
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/server.log",
+    "max_size_mb": 10,
+    "backup_count": 5
+  },
+  "security": {
+    "enable_auth": false,
+    "allowed_origins": [
+      "http://localhost:8003",
+      "http://192.168.110.96:8003"
+    ],
+    "rate_limit": {
+      "enabled": true,
+      "requests_per_minute": 60
+    }
+  },
+  "im": {
+    "lark": {
+      "enabled": true,
+      "app_id": "cli_a950aa3bd9b9dcee",
+      "app_secret": "Ifu5xP2sZSgA3rIDtx0bbeW1kbYlrqcz",
+      "encrypt_key": "",
+      "verification_token": ""
+    }
+  },
+  "api_key": "sk-f8efbd34a1b64ca0a0443125488e454f",
+  "base_url": "https://api.deepseek.com",
+  "model": "deepseek-chat"
+}

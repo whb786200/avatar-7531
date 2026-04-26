@@ -1,0 +1,137 @@
+2026-04-11 18:19:19,999 - __main__ - INFO - 配置文件加载成功: 7531哲学融合助手
+2026-04-11 18:19:20,000 - __main__ - WARNING - 使用简化模式，模型管理器不可用
+C:\Robots\7531\server_enhanced.py:711: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Robots\7531\server_enhanced.py:735: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+2026-04-11 18:19:20,067 - __main__ - INFO - 启动服务，监听端口: 8003
+INFO:     Started server process [8968]
+INFO:     Waiting for application startup.
+2026-04-11 18:19:20,115 - __main__ - INFO - ============================================================
+2026-04-11 18:19:20,116 - __main__ - INFO - 启动 7531哲学融合助手
+2026-04-11 18:19:20,117 - __main__ - INFO - 版本: 1.0.0
+2026-04-11 18:19:20,120 - __main__ - INFO - 端口: 8003
+2026-04-11 18:19:20,120 - __main__ - INFO - 描述: 道家佛家儒家融合哲学研究助手
+2026-04-11 18:19:20,123 - __main__ - INFO - AI模型: deepseek-chat
+2026-04-11 18:19:20,124 - __main__ - INFO - 模型管理器: 未启用
+2026-04-11 18:19:20,125 - __main__ - INFO - ============================================================
+2026-04-11 18:19:20,132 - __main__ - WARNING - 模型管理器未启用，AI功能将受限
+INFO:     Application startup complete.
+ERROR:    [Errno 10048] error while attempting to bind on address ('0.0.0.0', 8003): 通常每个套接字地址(协议/网络地址/端口)只允许使用一次。
+INFO:     Waiting for application shutdown.
+2026-04-11 18:19:20,142 - __main__ - INFO - 7531哲学融合助手 正在关闭...
+INFO:     Application shutdown complete.
+2026-04-11 18:19:20,441 - Lark - INFO - connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7627444246140587208&access_key=5389f85baf303db808162f1a3e11ea23&service_id=33554678&ticket=ac8efee6-ea03-4199-925b-687d15f43bb7 [conn_id=7627444246140587208]
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'skill_manager'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 508, in _handle_message
+    async for raw_chunk in self.chat_handler(messages):
+  File "C:\Robots\7531\im_integration\manager.py", line 84, in handler
+    async for chunk in self._chat_handler(messages):
+  File "C:\Robots\7531\core\chat_engine.py", line 147, in chat_stream
+    skill_section = app_state.skill_manager.get_system_prompt_section()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 688, in __getattr__
+    raise AttributeError(message.format(self.__class__.__name__, key))
+AttributeError: 'State' object has no attribute 'skill_manager'
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'skill_manager'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 508, in _handle_message
+    async for raw_chunk in self.chat_handler(messages):
+  File "C:\Robots\7531\im_integration\manager.py", line 84, in handler
+    async for chunk in self._chat_handler(messages):
+  File "C:\Robots\7531\core\chat_engine.py", line 147, in chat_stream
+    skill_section = app_state.skill_manager.get_system_prompt_section()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 688, in __getattr__
+    raise AttributeError(message.format(self.__class__.__name__, key))
+AttributeError: 'State' object has no attribute 'skill_manager'
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'skill_manager'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 508, in _handle_message
+    async for raw_chunk in self.chat_handler(messages):
+  File "C:\Robots\7531\im_integration\manager.py", line 84, in handler
+    async for chunk in self._chat_handler(messages):
+  File "C:\Robots\7531\core\chat_engine.py", line 147, in chat_stream
+    skill_section = app_state.skill_manager.get_system_prompt_section()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 688, in __getattr__
+    raise AttributeError(message.format(self.__class__.__name__, key))
+AttributeError: 'State' object has no attribute 'skill_manager'
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'skill_manager'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 508, in _handle_message
+    async for raw_chunk in self.chat_handler(messages):
+  File "C:\Robots\7531\im_integration\manager.py", line 84, in handler
+    async for chunk in self._chat_handler(messages):
+  File "C:\Robots\7531\core\chat_engine.py", line 147, in chat_stream
+    skill_section = app_state.skill_manager.get_system_prompt_section()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 688, in __getattr__
+    raise AttributeError(message.format(self.__class__.__name__, key))
+AttributeError: 'State' object has no attribute 'skill_manager'
+2026-04-13 12:39:00,576 - Lark - ERROR - receive message loop exit, err: no close frame received or sent [conn_id=7627444246140587208]
+2026-04-13 12:39:00,628 - Lark - INFO - disconnected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7627444246140587208&access_key=5389f85baf303db808162f1a3e11ea23&service_id=33554678&ticket=ac8efee6-ea03-4199-925b-687d15f43bb7 [conn_id=7627444246140587208]
+2026-04-13 12:39:02,531 - Lark - INFO - trying to reconnect for the 1st time
+2026-04-13 12:39:03,272 - Lark - INFO - connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628098736476933332&access_key=e86ce0833d26efbfea4b05d9c8dd765b&service_id=33554678&ticket=47d8a0c8-863d-4297-adfc-988d96656efa [conn_id=7628098736476933332]
+Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 685, in __getattr__
+    return self._state[key]
+           ~~~~~~~~~~~^^^^^
+KeyError: 'skill_manager'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Robots\7531\im_integration\lark_bot.py", line 508, in _handle_message
+    async for raw_chunk in self.chat_handler(messages):
+  File "C:\Robots\7531\im_integration\manager.py", line 84, in handler
+    async for chunk in self._chat_handler(messages):
+  File "C:\Robots\7531\core\chat_engine.py", line 147, in chat_stream
+    skill_section = app_state.skill_manager.get_system_prompt_section()
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\datastructures.py", line 688, in __getattr__
+    raise AttributeError(message.format(self.__class__.__name__, key))
+AttributeError: 'State' object has no attribute 'skill_manager'
+2026-04-13 16:23:46,700 - Lark - ERROR - receive message loop exit, err: no close frame received or sent [conn_id=7628098736476933332]
+2026-04-13 16:23:46,702 - Lark - INFO - disconnected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628098736476933332&access_key=e86ce0833d26efbfea4b05d9c8dd765b&service_id=33554678&ticket=47d8a0c8-863d-4297-adfc-988d96656efa [conn_id=7628098736476933332]
+2026-04-13 16:24:06,820 - Lark - INFO - trying to reconnect for the 1st time
+2026-04-13 16:24:07,152 - Lark - INFO - connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7628156741738155195&access_key=d6209cecc1516958008fa424f97acf48&service_id=33554678&ticket=dd2bfe70-6244-4a14-8f7b-765fd738b5fa [conn_id=7628156741738155195]

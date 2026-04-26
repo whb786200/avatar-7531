@@ -1,0 +1,37 @@
+2026-04-11 18:16:26,953 - __main__ - INFO - 配置文件加载成功: 7531哲学融合助手
+C:\Robots\7531\server.py:439: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Robots\7531\server.py:455: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+2026-04-11 18:16:26,990 - __main__ - INFO - 启动服务，监听端口: 8003
+INFO:     Started server process [5720]
+INFO:     Waiting for application startup.
+2026-04-11 18:16:27,038 - __main__ - INFO - ============================================================
+2026-04-11 18:16:27,039 - __main__ - INFO - 启动 7531哲学融合助手
+2026-04-11 18:16:27,039 - __main__ - INFO - 版本: 1.0.0
+2026-04-11 18:16:27,040 - __main__ - INFO - 端口: 8003
+2026-04-11 18:16:27,041 - __main__ - INFO - 描述: 道家佛家儒家融合哲学研究助手
+2026-04-11 18:16:27,041 - __main__ - INFO - ============================================================
+ERROR:    Traceback (most recent call last):
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\starlette\routing.py", line 638, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 241, in __aenter__
+    await self._router._startup()
+  File "C:\Users\Administrator\AppData\Local\Programs\Python\Python311\Lib\site-packages\fastapi\routing.py", line 4884, in _startup
+    await handler()
+  File "C:\Robots\7531\server.py", line 450, in startup_event
+    if not config['api']['deepseek_api_key']:
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'deepseek_api_key'
+
+ERROR:    Application startup failed. Exiting.

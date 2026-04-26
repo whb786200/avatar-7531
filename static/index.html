@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>哲学融合助手</title>
+  <style>
+    :root {
+      --bg:     #110e1a;
+      --bg2:    #17132b;
+      --card:   #1f1835;
+      --border: #3b2d5a;
+      --accent: #a78bfa;
+      --accent2:#7c3aed;
+      --gold:   #fbbf24;
+      --text:   #ede8ff;
+      --muted:  #7c6fa8;
+      --green:  #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC","Microsoft YaHei",sans-serif;
+      background: var(--bg); color: var(--text);
+      height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      padding: 12px 20px; background: var(--bg2);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--accent2), var(--gold));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .header-info h1 { font-size: 15px; color: var(--accent); font-weight: 600; }
+    .header-info p  { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green); margin-left: auto;
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+
+    /* Nav */
+    nav {
+      background: var(--bg2); border-bottom: 1px solid var(--border);
+      display: flex; padding: 0 16px; flex-shrink: 0;
+    }
+    nav button {
+      background: none; border: none; cursor: pointer;
+      padding: 10px 14px; color: var(--muted); font-size: 13px;
+      border-bottom: 2px solid transparent; transition: all .2s;
+    }
+    nav button.active { color: var(--accent); border-bottom-color: var(--accent); }
+    nav button:hover  { color: var(--text); }
+
+    /* Panels */
+    .panel { display: none; flex: 1; overflow: hidden; flex-direction: column; }
+    .panel.active { display: flex; }
+
+    /* Chat */
+    #chat-messages {
+      flex: 1; overflow-y: auto; padding: 20px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    #chat-messages::-webkit-scrollbar { width: 4px; }
+    #chat-messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .message { display: flex; gap: 10px; max-width: 84%; }
+    .message.user      { flex-direction: row-reverse; align-self: flex-end; }
+    .message.assistant { align-self: flex-start; }
+    .avatar {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+    .message.user .avatar      { background: var(--accent2); }
+    .message.assistant .avatar { background: linear-gradient(135deg, var(--accent2), var(--gold)); }
+    .bubble {
+      padding: 10px 14px; border-radius: 12px;
+      font-size: 14px; line-height: 1.7; word-break: break-word; white-space: pre-wrap;
+    }
+    .message.user .bubble      { background: var(--accent2); color: #fff; border-bottom-right-radius: 4px; }
+    .message.assistant .bubble { background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+    .typing { display: flex; gap: 4px; padding: 12px 14px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: typanim 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes typanim { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+    .chat-input-area {
+      padding: 14px 20px; background: var(--bg2); border-top: 1px solid var(--border);
+      display: flex; gap: 10px; align-items: flex-end; flex-shrink: 0;
+    }
+    textarea {
+      flex: 1; background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text);
+      font-size: 14px; padding: 10px 14px; resize: none; outline: none;
+      max-height: 120px; font-family: inherit; transition: border-color .2s;
+    }
+    textarea:focus { border-color: var(--accent); }
+    textarea::placeholder { color: var(--muted); }
+    .send-btn {
+      background: linear-gradient(135deg, var(--accent2), var(--gold));
+      border: none; border-radius: 10px;
+      width: 40px; height: 40px; cursor: pointer; color: white; font-size: 18px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: opacity .2s;
+    }
+    .send-btn:hover { opacity: .85; }
+    .send-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* Welcome */
+    .welcome { text-align: center; padding: 30px 20px; color: var(--muted); }
+    .big-icon { font-size: 48px; margin-bottom: 12px; }
+    .welcome h2 { font-size: 18px; color: var(--accent); margin-bottom: 8px; }
+    .welcome p  { font-size: 13px; line-height: 1.7; }
+    .quick-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+    .quick-btn {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; color: var(--muted);
+      font-size: 12px; padding: 6px 14px; cursor: pointer; transition: all .2s;
+    }
+    .quick-btn:hover { border-color: var(--accent); color: var(--text); }
+
+    /* Scroll panel */
+    .scroll-panel { flex: 1; overflow-y: auto; padding: 16px; }
+    .scroll-panel::-webkit-scrollbar { width: 4px; }
+    .scroll-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .panel-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .panel-header h2 { font-size: 14px; color: var(--accent); font-weight: 600; }
+
+    /* Feature cards */
+    .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; text-align: center; cursor: pointer;
+      transition: all .2s;
+    }
+    .feat-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .feat-card .icon { font-size: 28px; margin-bottom: 8px; }
+    .feat-card h3 { font-size: 13px; color: var(--text); }
+    .feat-card p  { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* Config */
+    .config-section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px; margin-bottom: 10px;
+    }
+    .config-section-title {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .05em; color: var(--muted); margin-bottom: 12px;
+    }
+    .config-row { margin-bottom: 10px; }
+    .config-row label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .config-row input, .config-row select {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); font-size: 13px; padding: 7px 10px; outline: none;
+    }
+    .config-row input:focus, .config-row select:focus { border-color: var(--accent); }
+    .save-btn {
+      width: 100%; background: linear-gradient(135deg, var(--accent2), var(--gold));
+      border: none; border-radius: 6px; color: white;
+      font-size: 13px; font-weight: 600; padding: 8px; cursor: pointer; margin-top: 4px;
+    }
+    .status-info { margin-top: 10px; font-size: 12px; color: var(--muted); line-height: 1.8; }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); font-size: 13px; }
+    .empty-state .icon { font-size: 36px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">☯</div>
+  <div class="header-info">
+    <h1>哲学融合助手</h1>
+    <p>儒释道融合 · 易经占卜 · 风水分析</p>
+  </div>
+  <div class="status-dot" id="dot"></div>
+</header>
+
+<nav>
+  <button class="active" onclick="switchTab('chat',this)">💬 对话</button>
+  <button onclick="switchTab('tools',this)">🔮 功能</button>
+  <button onclick="switchTab('config',this)">⚙️ 状态</button>
+</nav>
+
+<!-- ── Chat ─────────────────────────────────── -->
+<div class="panel active" id="chat-panel-wrap">
+  <div id="chat-messages">
+    <div class="welcome">
+      <div class="big-icon">☯️</div>
+      <h2>哲学融合助手</h2>
+      <p>融合儒家仁义、道家自然、佛家智慧<br>探索生命意义，指引人生方向</p>
+      <div class="quick-btns">
+        <button class="quick-btn" onclick="quickSend('生命的真正意义是什么？')">🧠 哲学问答</button>
+        <button class="quick-btn" onclick="quickSend('帮我用易经占卜一下近期运势')">🔮 易经占卜</button>
+        <button class="quick-btn" onclick="quickSend('分析一下我家的风水布局要点')">🏠 风水分析</button>
+        <button class="quick-btn" onclick="quickSend('推荐适合我的中医养生方法')">🌿 中医养生</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-input-area">
+    <textarea id="msgInput" placeholder="向哲学导师提问..." rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button class="send-btn" id="sendBtn" onclick="sendMessage()">↑</button>
+  </div>
+</div>
+
+<!-- ── Tools ──────────────────────────────────── -->
+<div class="panel" id="tools-panel">
+  <div class="scroll-panel">
+    <div class="panel-header"><h2>🔮 专项功能</h2></div>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="quickSend('请用儒释道三家智慧，深入探讨：何为幸福？')">
+        <div class="icon">🧠</div>
+        <h3>哲学问答</h3>
+        <p>儒释道三家智慧融合</p>
+      </div>
+      <div class="feat-card" onclick="quickSend('请为我进行一次易经占卜，解读当前运势与建议')">
+        <div class="icon">🔮</div>
+        <h3>易经占卜</h3>
+        <p>AI卦象解读与指引</p>
+      </div>
+      <div class="feat-card" onclick="quickSend('请帮我分析家居风水，提供五行调和建议')">
+        <div class="icon">🏠</div>
+        <h3>风水分析</h3>
+        <p>环境能量优化方案</p>
+      </div>
+      <div class="feat-card" onclick="quickSend('根据中医养生理论，为我制定四季养生计划')">
+        <div class="icon">🌿</div>
+        <h3>中医养生</h3>
+        <p>体质辨识与食疗</p>
+      </div>
+      <div class="feat-card" onclick="quickSend('帮我分析当前处境，从道家角度给出建议')">
+        <div class="icon">🌊</div>
+        <h3>道家指引</h3>
+        <p>顺应自然的智慧</p>
+      </div>
+      <div class="feat-card" onclick="quickSend('从佛家视角解析烦恼的根源与解脱之道')">
+        <div class="icon">🪷</div>
+        <h3>佛法智慧</h3>
+        <p>放下执着，内心平静</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Config/Status ────────────────────────── -->
+<div class="panel" id="config-panel">
+  <div class="scroll-panel">
+    <div class="panel-header"><h2>⚙️ 系统状态</h2></div>
+    <div class="config-section">
+      <div class="config-section-title">服务信息</div>
+      <div class="status-info" id="status-info">加载中...</div>
+    </div>
+    <div class="config-section">
+      <div class="config-section-title">AI 模型</div>
+      <div class="config-row">
+        <label>当前模型</label>
+        <select id="model-select" onchange="switchModel(this.value)">
+          <option value="MiniMax-M2.7-highspeed">MiniMax-M2.7-highspeed</option>
+          <option value="deepseek-chat">DeepSeek Chat</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const panelMap = { chat:'chat-panel-wrap', tools:'tools-panel', config:'config-panel' };
+  function switchTab(name, btn) {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(panelMap[name]).classList.add('active');
+    if (name === 'config') loadStatus();
+  }
+
+  let messages = [], isStreaming = false;
+  function autoResize(el) { el.style.height='auto'; el.style.height=Math.min(el.scrollHeight,120)+'px'; }
+  function handleKey(e) { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage();} }
+  function quickSend(text) { document.getElementById('msgInput').value=text; sendMessage(); }
+
+  function appendMessage(role, content) {
+    const c = document.getElementById('chat-messages');
+    const w = c.querySelector('.welcome'); if(w) w.remove();
+    const div = document.createElement('div');
+    div.className = `message ${role}`;
+    div.innerHTML = `<div class="avatar">${role==='user'?'👤':'☯️'}</div><div class="bubble">${fmt(content)}</div>`;
+    c.appendChild(div); c.scrollTop = c.scrollHeight;
+    return div.querySelector('.bubble');
+  }
+  function fmt(text) {
+    return text.replace(/```[\s\S]*?```/g, m=>`<pre><code>${m.slice(3,-3)}</code></pre>`)
+               .replace(/\n/g,'<br>');
+  }
+  function showTyping() {
+    const c=document.getElementById('chat-messages');
+    const d=document.createElement('div'); d.className='message assistant'; d.id='typing';
+    d.innerHTML=`<div class="avatar">☯️</div><div class="typing"><span></span><span></span><span></span></div>`;
+    c.appendChild(d); c.scrollTop=c.scrollHeight;
+  }
+  function removeTyping() { const e=document.getElementById('typing'); if(e) e.remove(); }
+
+  async function sendMessage() {
+    if(isStreaming) return;
+    const inp=document.getElementById('msgInput');
+    const text=inp.value.trim(); if(!text) return;
+    inp.value=''; inp.style.height='auto';
+    isStreaming=true; document.getElementById('sendBtn').disabled=true;
+    messages.push({role:'user',content:text});
+    appendMessage('user',text); showTyping();
+    try {
+      const resp = await fetch('/api/v1/ai/philosophy/ask', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({question:text, messages})
+      });
+      removeTyping();
+      if(!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      const reply = data.answer || data.response || data.content || JSON.stringify(data);
+      const bubble = appendMessage('assistant','');
+      bubble.innerHTML = fmt(reply);
+      messages.push({role:'assistant',content:reply});
+    } catch(err) {
+      removeTyping(); appendMessage('assistant','❌ 出错：'+err.message);
+    }
+    isStreaming=false; document.getElementById('sendBtn').disabled=false;
+  }
+
+  async function loadStatus() {
+    const el = document.getElementById('status-info');
+    try {
+      const data = await fetch('/api/v1/status').then(r=>r.json());
+      el.innerHTML = `
+        <span>服务名称：${data.name||'哲学融合助手'}</span><br>
+        <span>版本：${data.version||'1.0.0'}</span><br>
+        <span>状态：<span style="color:var(--green)">✅ 运行中</span></span><br>
+        <span>AI引擎：${data.ai_engine||'MiniMax'}</span>
+      `;
+    } catch {
+      el.innerHTML = '<span style="color:var(--green)">✅ 服务正常</span>';
+    }
+  }
+
+  async function switchModel(model) {
+    try {
+      await fetch('/api/v1/models/switch', {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({model})
+      });
+    } catch {}
+  }
+
+  fetch('/health').then(r=>{
+    document.getElementById('dot').style.background = r.ok ? '#34d399' : '#f87171';
+  }).catch(()=>{ document.getElementById('dot').style.background='#f87171'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+警告：模型管理器未找到，将使用简化模式
+[Lark] 机器人已启动 (AppID: cli_a950...)
+[Lark] [2026-04-16 16:46:36,335] [INFO] connected to wss://msg-frontier.feishu.cn/ws/v2?fpid=493&aid=552564&device_id=7629275778073119931&access_key=c9e7da81673b3f0b7e8078dbbdf501b1&service_id=33554678&ticket=b51c3bd4-40bc-4582-9c27-77ac0cc00021 [conn_id=7629275778073119931]
